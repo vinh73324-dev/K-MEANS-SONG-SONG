@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <float.h>
+#include <math.h>
 #include <omp.h>
 #include "kmeans_par.h"
 #include "timer.h"
@@ -44,13 +45,13 @@ KmeansResult run_kmeans_par(
     double compute_time_start = omp_get_wtime();
 
     for (iter = 0; iter < max_iter; iter++){
-        memset(new_centroids, 0, sizeof(new_centroids));
-        memset(counts, 0, sizeof(counts));
+        memset(new_centroids, 0, k * d * sizeof(double));
+        memset(counts, 0, k * sizeof(int));
         sse = 0.0;
 
-        #pragma omp for schedule(static) \
+        #pragma omp parallel for schedule(static) \
             reduction(+: new_centroids[:k*d]) \
-            reduction(+: counts[:k*d]) \
+            reduction(+: counts[:k]) \
             reduction(+: sse)
         // Gán điểm vào cụm gần nhất
         for (size_t i = 0; i < n; i++){

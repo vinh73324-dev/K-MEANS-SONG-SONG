@@ -42,7 +42,7 @@ int main(int argc, char* argv[]){
     );
     timer_record_io(&timer, time_io_start);
 
-    if (n < k){
+    if (n < (size_t)k){
         fprintf(stderr, "Số lượng điểm dữ liệu (N) không được nhỏ hơn số tâm cụm (K)");
         free(data);
         return 1;
@@ -63,7 +63,7 @@ int main(int argc, char* argv[]){
 
     // Tiến hành ghi kết quả tâm cụm và nhãn nếu cần
     if (sample_file != NULL 
-        && (sample_file, "none") != 0 
+        && strcmp(sample_file, "none") != 0 
         && strcmp(sample_file, "-") != 0)
         {
             // double time_write_start = omp_get_wtime();

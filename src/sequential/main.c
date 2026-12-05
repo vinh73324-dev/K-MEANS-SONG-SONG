@@ -44,6 +44,7 @@ int main(int argc, char* argv[]){
 
     if (n < k){
         fprintf(stderr, "Số lượng điểm dữ liệu (N) không được nhỏ hơn số tâm cụm (K)");
+        free(data);
         return 1;
     }
 
@@ -61,18 +62,21 @@ int main(int argc, char* argv[]){
     timer.compute_time = result.compute_time;
 
     // Tiến hành ghi kết quả tâm cụm và nhãn nếu cần
-    if (strcmp(sample_file, "none") != 0 && strcmp(sample_file, "-") != 0){
-        double time_write_start = omp_get_wtime();
-        write_kmeans_clusters(
-            sample_file,
-            result.centroids,
-            result.labels,
-            n,
-            d,
-            k
-        );
-        timer.io_time += (omp_get_wtime() - time_write_start);
-    }
+    if (sample_file != NULL 
+        && (sample_file, "none") != 0 
+        && strcmp(sample_file, "-") != 0)
+        {
+            // double time_write_start = omp_get_wtime();
+            write_kmeans_clusters(
+                sample_file,
+                result.centroids,
+                result.labels,
+                n,
+                d,
+                k
+            );
+            // timer.io_time += (omp_get_wtime() - time_write_start);
+        }
 
     // Tính tổng thời gian io, init, tính toán
     timer_finalize(&timer);

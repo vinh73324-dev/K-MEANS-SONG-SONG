@@ -91,8 +91,8 @@ KmeansResult run_kmeans_seq(
     double compute_time_start = omp_get_wtime();
 
     for (iter = 0; iter < max_iter; iter++){
-        memset(new_centroids, 0, sizeof(new_centroids));
-        memset(counts, 0, sizeof(counts));
+        memset(new_centroids, 0, k * d * sizeof(double));
+        memset(counts, 0, k * sizeof(int));
         sse = 0.0;
 
         // Gán điểm vào cụm gần nhất

@@ -93,9 +93,9 @@ def generate_dot_product_data(
 if __name__ == "__main__":
     # 1. Cấu hình dữ liệu cho bài Tích vô hướng
     DOT_DATASETS = [
-        ("data/dot_product/vec_small.csv",  100000),
-        ("data/dot_product/vec_medium.csv", 5000000),
-        ("data/dot_product/vec_large.csv",  20000000),
+        ("data/dot_product/small.csv",  100000),
+        ("data/dot_product/medium.csv", 5000000),
+        ("data/dot_product/large.csv",  20000000),
     ]
 
     # 2. Cấu hình dữ liệu cho bài K-means

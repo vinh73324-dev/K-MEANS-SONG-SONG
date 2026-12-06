@@ -5,13 +5,12 @@ LDFLAGS = -lm
 # Nhận diện thao tác qua hệ điều hành: Windows vs MacOS/Linux
 ifeq ($(OS), Windows_NT)
 	EXT = .exe
-	MKDIR = if not exist bin mkdir bin & if not exist results mkdir results
-	RM = del /Q /F bin\* 2>nul || true
 else
 	EXT =
-	MKDIR = mkdir -p bin results
-	RM = rm -rf bin/*
 endif
+
+MKDIR = mkdir -p bin results
+RM    = rm -rf bin/*
 
 # Đường dẫn Header
 INC_KMEANS = -Isrc/common -Isrc/parallel -Isrc/sequential

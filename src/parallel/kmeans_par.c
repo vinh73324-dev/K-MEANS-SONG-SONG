@@ -80,6 +80,7 @@ KmeansResult run_kmeans_par(
 
         // Cập nhật tâm cụm
         double max_sq_cent_diff = 0.0;
+        #pragma omp parallel for schedule(static) reduction(max: max_sq_cent_diff)
         for (int c = 0; c < k; c++){
             double sq_cent_diff = 0.0;
             if(counts[c] > 0){

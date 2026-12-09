@@ -47,13 +47,11 @@ KmeansResult run_kmeans_par(
     for (iter = 0; iter < max_iter; iter++){
         memset(new_centroids, 0, k * d * sizeof(double));
         memset(counts, 0, k * sizeof(int));
-        sse = 0.0;
 
+        // 1. Gán điểm vào cụm gần nhất và cộng dồn tâm
         #pragma omp parallel for schedule(static) \
-            reduction(+: new_centroids[:k*d]) \
-            reduction(+: counts[:k]) \
-            reduction(+: sse)
-        // Gán điểm vào cụm gần nhất
+            reduction (+: new_centroids[:k*d]) \
+            reduction (+: counts[:k])
         for (size_t i = 0; i < n; i++){
             double min_dist = INFINITY;
             int best_cluster = 0;
@@ -70,7 +68,6 @@ KmeansResult run_kmeans_par(
             }
             result.labels[i] = best_cluster;
             counts[best_cluster] += 1;
-            sse += min_dist;
             
             // Cộng dồn tọa độ chuẩn bị tìm tâm mới
             for (int j = 0; j < d; j++){
@@ -78,9 +75,10 @@ KmeansResult run_kmeans_par(
             }
         }
 
-        // Cập nhật tâm cụm
+        // 2. Cập nhật tâm cụm và tìm khoảng cách lớn nhất giữa các tâm trước và sau cập nhật
         double max_sq_cent_diff = 0.0;
-        #pragma omp parallel for schedule(static) reduction(max: max_sq_cent_diff)
+        #pragma omp parallel for schedule(static) \
+            reduction(max: max_sq_cent_diff)
         for (int c = 0; c < k; c++){
             double sq_cent_diff = 0.0;
             if(counts[c] > 0){
@@ -101,8 +99,22 @@ KmeansResult run_kmeans_par(
             iter++;
             break;
         }
-
     }
+
+    // Tính hàm mục tiêu
+    #pragma omp parallel for schedule(static) \
+    reduction(+: sse)
+    for (size_t i = 0; i < n; i++){
+        int c = result.labels[i];
+        double dist = 0.0;
+        for (int j = 0; j < d; j++){
+            double diff = data[IDX(i, j, d)] - result.centroids[IDX(i, j, d)];
+            dist += diff * diff;
+        }
+        sse += dist;
+    }
+
+
     result.compute_time = omp_get_wtime() - compute_time_start;
 
     result.iterations = iter;

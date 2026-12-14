@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stddef.h>
+#include <stdint.h>
 #include "io.h"
 
 int read_dot_product_data(
@@ -112,6 +113,11 @@ double* read_kmeans_data(
     }
     
     // Lưu trữ dữ liệu bằng cấp phát động mảng 1D
+    if (*d <= 0 || *n > SIZE_MAX / sizeof(double) / (size_t)*d) {
+        fprintf(stderr, "Kích thước dữ liệu K-means không hợp lệ.\n");
+        fclose(file);
+        return NULL;
+    }
     size_t totals = *n * (size_t)(*d);
     double* result = malloc(totals * sizeof(double));
 

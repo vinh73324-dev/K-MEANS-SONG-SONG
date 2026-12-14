@@ -17,7 +17,7 @@ int main(int argc, char* argv[]){
     const char* data_type = argv[2];
     const char* size_label = argv[3];
     int run_id = atoi(argv[4]);
-    const char* output_file = (argc >= 6) ? argv[5] : "result/kmeans_result.csv";
+    const char* output_file = (argc >= 6) ? argv[5] : "results/kmeans_results.csv";
     const char* sample_file = (argc >= 7) ? argv[6] : NULL;
 
     // Nếu không truyền tham số cuối, tự động lấy số luồng lớn nhất có thể
@@ -45,6 +45,9 @@ int main(int argc, char* argv[]){
     );
     timer_record_io(&timer, time_io_start);
 
+    if (!data) {
+        return 1;
+    }
     if (n < (size_t)k){
         fprintf(stderr, "Số lượng điểm dữ liệu (N) không được nhỏ hơn số tâm cụm (K)");
         free(data);
@@ -62,6 +65,11 @@ int main(int argc, char* argv[]){
         seed,
         threads
     );
+    if (!result.centroids || !result.labels) {
+        free(data);
+        return 1;
+    }
+
     timer.init_time = result.init_time;
     timer.compute_time = result.compute_time;
 

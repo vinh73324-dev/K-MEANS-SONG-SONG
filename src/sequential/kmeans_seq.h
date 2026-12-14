@@ -20,7 +20,8 @@ typedef struct{
 void free_kmeans_result(KmeansResult* result);
 
 // Phương thức khởi tạo tâm cụm bằng cách chọn ngẫu nhiên K điểm trong bộ dữ liệu
-void init_random_centroids(
+// Trả về 0 khi thành công, -1 khi không cấp phát được bộ nhớ.
+int init_random_centroids(
     const double* data, 
     double* centroids, 
     size_t n, 

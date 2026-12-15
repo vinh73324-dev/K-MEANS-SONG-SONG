@@ -1,11 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <math.h>
 #include <string.h>
 #include <omp.h>
 #include "kmeans_seq.h"
 
-void init_random_centroids(
+int init_random_centroids(
     const double* data,
     double* centroids,
     size_t n,
@@ -16,7 +17,13 @@ void init_random_centroids(
     srand(seed);
 
     // Khởi tạo mảng hệ số
-    size_t* indices = (size_t*)malloc(n * sizeof(size_t));
+    if (n > SIZE_MAX / sizeof(size_t)) {
+        return -1;
+    }
+    size_t* indices = malloc(n * sizeof(*indices));
+    if (!indices) {
+        return -1;
+    }
     for (size_t i = 0; i < n; i++){
         indices[i] = i;
     }
@@ -41,6 +48,7 @@ void init_random_centroids(
     }
 
     free(indices);
+    return 0;
 }
 
 void free_kmeans_result(KmeansResult* result){
@@ -65,22 +73,29 @@ KmeansResult run_kmeans_seq(
     // === ĐO INIT_TIME ===
     double init_time_start = omp_get_wtime();
 
-    KmeansResult result = {NULL, NULL, 0.0, 0, 0.0, 0.0};
-    result.centroids = (double*)malloc(k * d * sizeof(double));
-    result.labels = (int*)calloc(n, sizeof(int));
+    KmeansResult result = {0};
+    // Kiểm tra đầu vào
+    if (!data || k <= 0 || d <= 0 || n < (size_t)k ||
+        (size_t)k > SIZE_MAX / sizeof(double) / (size_t)d ||
+        n > SIZE_MAX / sizeof(int)) {
+        fprintf(stderr, "Dữ liệu hoặc kích thước mảng K-means không hợp lệ.\n");
+        return result;
+    }
 
-    
-    int* counts = (int*)malloc(k * sizeof(int)); // Mảng đếm số điểm thuộc cụm thứ i
-    double* new_centroids = (double*)malloc(k * d * sizeof(double)); // Mảng lưu trữ tâm cụm mới
+    const size_t num_coords = (size_t)k * d;
+    result.centroids = malloc(num_coords * sizeof(double));
+    result.labels = calloc(n, sizeof(int));
+    int* counts = malloc((size_t)k * sizeof(int));
+    double* new_centroids = malloc(num_coords * sizeof(double));
 
-    init_random_centroids(
-        data,
-        result.centroids,
-        n,
-        d,
-        k,
-        seed
-    );
+    if (!result.centroids || !result.labels || !counts || !new_centroids ||
+        init_random_centroids(data, result.centroids, n, d, k, seed) != 0) {
+        fprintf(stderr, "Không đủ bộ nhớ để khởi tạo K-means.\n");
+        free(counts);
+        free(new_centroids);
+        free_kmeans_result(&result);
+        return result;
+    }
 
     int iter = 0;
     double sse = 0.0; // Biến lưu trữ tổng bình phương khoảng cách
@@ -91,11 +106,10 @@ KmeansResult run_kmeans_seq(
     double compute_time_start = omp_get_wtime();
 
     for (iter = 0; iter < max_iter; iter++){
-        memset(new_centroids, 0, k * d * sizeof(double));
+        memset(new_centroids, 0, num_coords * sizeof(double));
         memset(counts, 0, k * sizeof(int));
-        sse = 0.0;
 
-        // Gán điểm vào cụm gần nhất
+        // 1. Gán điểm vào cụm gần nhất và cộng dồn tâm
         for (size_t i = 0; i < n; i++){
             double min_dist = INFINITY;
             int best_cluster = 0;
@@ -112,7 +126,6 @@ KmeansResult run_kmeans_seq(
             }
             result.labels[i] = best_cluster;
             counts[best_cluster] += 1;
-            sse += min_dist;
             
             // Cộng dồn tọa độ chuẩn bị tìm tâm mới
             for (int j = 0; j < d; j++){
@@ -120,7 +133,7 @@ KmeansResult run_kmeans_seq(
             }
         }
 
-        // Cập nhật tâm cụm
+        // 2. Cập nhật tâm cụm và tìm khoảng cách lớn nhất giữa các tâm trước và sau cập nhật
         double max_sq_cent_diff = 0.0;
         for (int c = 0; c < k; c++){
             double sq_cent_diff = 0.0;
@@ -142,8 +155,19 @@ KmeansResult run_kmeans_seq(
             iter++;
             break;
         }
-
     }
+
+    // Tính hàm mục tiêu
+    for (size_t i = 0; i < n; i++){
+        int c = result.labels[i];
+        double dist = 0.0;
+        for (int j = 0; j < d; j++){
+            double diff = data[IDX(i, j, d)] - result.centroids[IDX(c, j, d)];
+            dist += diff * diff;
+        }
+        sse += dist;
+    }    
+
     result.compute_time = omp_get_wtime() - compute_time_start;
 
     result.iterations = iter;

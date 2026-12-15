@@ -42,6 +42,9 @@ int main(int argc, char* argv[]){
     );
     timer_record_io(&timer, time_io_start);
 
+    if (!data) {
+        return 1;
+    }
     if (n < (size_t)k){
         fprintf(stderr, "Số lượng điểm dữ liệu (N) không được nhỏ hơn số tâm cụm (K)");
         free(data);
@@ -58,6 +61,11 @@ int main(int argc, char* argv[]){
         tol,
         seed
     );
+    if (!result.centroids || !result.labels) {
+        free(data);
+        return 1;
+    }
+
     timer.init_time = result.init_time;
     timer.compute_time = result.compute_time;
 

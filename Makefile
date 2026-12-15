@@ -28,7 +28,7 @@ BIN_DOT_PAR = bin/dot_par
 # === Các target ====
 .PHONY: make all kmeans dot clean
 
-all: kmeans
+all: kmeans dot
 
 kmeans: $(BIN_KMEANS_SEQ) $(BIN_KMEANS_PAR)
 

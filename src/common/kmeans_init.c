@@ -8,7 +8,51 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Giữ cách lấy mẫu random hiện có để đối chiếu kết quả trước đây. */
+/*
+ * Bộ sinh số giả ngẫu nhiên SplitMix64.
+ * Tham số:
+ *   - state: Con trỏ tới biến trạng thái 64-bit cục bộ (giúp tái lập kết quả theo seed và an toàn đa luồng).
+ * Trả về:
+ *   - Một số nguyên không dấu 64-bit ngẫu nhiên phân phối đều trong [0, 2^64 - 1].
+ */
+static uint64_t random_u64(uint64_t* state) {
+    // Tiến trạng thái lên một bước bằng hằng số tỷ lệ vàng 64-bit để phủ kín chu kỳ 2^64
+    uint64_t value = (*state += UINT64_C(0x9e3779b97f4a7c15));
+
+    // Khuếch tán và trộn bit (avalanche mixing) qua các phép dịch bit, XOR và nhân hằng số nguyên tố
+    value = (value ^ (value >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
+    value = (value ^ (value >> 27)) * UINT64_C(0x94d049bb133111eb);
+    return value ^ (value >> 31);
+}
+
+/*
+ * Sinh số nguyên ngẫu nhiên trong nửa khoảng [0, bound) không bị thiên vị phép chia dư (modulo bias).
+ * Kỹ thuật: Rejection Sampling (loại bỏ vùng dư thừa ở đầu dải số 64-bit).
+ * Tham số:
+ *   - state: Con trỏ tới trạng thái của bộ sinh số ngẫu nhiên.
+ *   - bound: Giới hạn trên (không bao gồm bound, yêu cầu bound > 0).
+ * Trả về:
+ *   - Chỉ số ngẫu nhiên thuộc [0, bound - 1] với xác suất bằng nhau tuyệt đối.
+ */
+static size_t random_bounded(uint64_t* state, size_t bound) {
+    uint64_t limit = (uint64_t)bound;
+
+    // Tính số lượng giá trị dư thừa ở đầu dải 2^64:
+    // Trong số học không dấu 64-bit, (-limit) tương đương với (2^64 - limit).
+    // Do đó, threshold = (2^64 - limit) % limit = 2^64 % limit.
+    uint64_t threshold = (uint64_t)(-limit) % limit;
+
+    uint64_t value;
+    do {
+        value = random_u64(state);
+        // Nếu value rơi vào [0, threshold - 1], bỏ qua và sinh lại số khác.
+        // Vùng giá trị còn lại [threshold, 2^64 - 1] có kích thước chia hết trọn vẹn cho limit.
+    } while (value < threshold);
+
+    // Ánh xạ đều về khoảng [0, limit - 1]
+    return (size_t)(value % limit);
+}
+
 static int init_random_centroids(
     const double* data,
     double* centroids,
@@ -17,7 +61,7 @@ static int init_random_centroids(
     int k,
     unsigned int seed
 ){
-    srand(seed);
+    uint64_t state = seed;
 
     // Khởi tạo mảng hệ số
     if (n > SIZE_MAX / sizeof(size_t)) {
@@ -33,7 +77,7 @@ static int init_random_centroids(
 
     // Chọn tâm cụm ngẫu nhiên trên dữ liệu đã có, đảm bảo không trùng lặp
     for (int c = 0; c < k; c++){
-        size_t rand_idx = (size_t)c + (size_t)rand() % (n - (size_t)c);
+        size_t rand_idx = (size_t)c + random_bounded(&state, n - (size_t)c);
 
         // Đổi vị trí index
         size_t temp = indices[c];
@@ -57,10 +101,7 @@ static int init_random_centroids(
 
 /* Sinh số đều trong [0, 1) với 53 bit từ trạng thái cục bộ. */
 static double uniform_unit(uint64_t* state) {
-    uint64_t value = (*state += UINT64_C(0x9e3779b97f4a7c15));
-    value = (value ^ (value >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
-    value = (value ^ (value >> 27)) * UINT64_C(0x94d049bb133111eb);
-    return (double)((value ^ (value >> 31)) >> 11) * 0x1p-53;
+    return (double)(random_u64(state) >> 11) * 0x1p-53;
 }
 
 /* Lưu khoảng cách bình phương gần nhất để cập nhật một lần cho mỗi tâm mới. */

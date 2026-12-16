@@ -6,51 +6,6 @@
 #include <omp.h>
 #include "kmeans_seq.h"
 
-int init_random_centroids(
-    const double* data,
-    double* centroids,
-    size_t n,
-    int d,
-    int k,
-    unsigned int seed
-){
-    srand(seed);
-
-    // Khởi tạo mảng hệ số
-    if (n > SIZE_MAX / sizeof(size_t)) {
-        return -1;
-    }
-    size_t* indices = malloc(n * sizeof(*indices));
-    if (!indices) {
-        return -1;
-    }
-    for (size_t i = 0; i < n; i++){
-        indices[i] = i;
-    }
-
-    // Chọn tâm cụm ngẫu nhiên trên dữ liệu đã có, đảm bảo không trùng lặp
-    for (int c = 0; c < k; c++){
-        int rand_idx = c + rand() % (n - c);
-
-        // Đổi vị trí index
-        size_t temp = indices[c];
-        indices[c] = indices[rand_idx];
-        indices[rand_idx] = temp;
-
-        size_t chosen_point = indices[c];
-
-        // Sao chép tọa độ của điểm được chọn vào tâm thứ c
-        memcpy(
-            &centroids[(size_t)c * d],
-            &data[chosen_point * d],
-            d * sizeof(double)
-        );
-    }
-
-    free(indices);
-    return 0;
-}
-
 void free_kmeans_result(KmeansResult* result){
     if (result){
         free(result->centroids);
@@ -67,6 +22,7 @@ KmeansResult run_kmeans_seq(
     int k,
     int max_iter,
     double tol,
+    KmeansInitMethod init_method,
     unsigned int seed
 ){
     
@@ -89,8 +45,8 @@ KmeansResult run_kmeans_seq(
     double* new_centroids = malloc(num_coords * sizeof(double));
 
     if (!result.centroids || !result.labels || !counts || !new_centroids ||
-        init_random_centroids(data, result.centroids, n, d, k, seed) != 0) {
-        fprintf(stderr, "Không đủ bộ nhớ để khởi tạo K-means.\n");
+        init_kmeans_centroids(data, result.centroids, n, d, k, seed, init_method) != 0) {
+        fprintf(stderr, "Không thể cấp phát bộ nhớ hoặc chọn tâm ban đầu cho K-means.\n");
         free(counts);
         free(new_centroids);
         free_kmeans_result(&result);

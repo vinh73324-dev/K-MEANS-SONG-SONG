@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 #include "io.h"
 
 int read_dot_product_data(
@@ -186,25 +187,42 @@ int append_kmeans_benchmark(
     double init_time,
     double compute_time,
     double sse, 
-    int iterations
+    int iterations,
+    const char* init_method,
+    unsigned int seed
 ){
-    FILE *file = fopen(filename, "a");
+    const char* header = "mode,data_type,size_label,k,threads,run_id,io_time,init_time,compute_time,total_time,sse,iterations,init_method,seed";
+    FILE *file = fopen(filename, "a+");
     if (file == NULL){
         fprintf(stderr, "Loi: Khong the mo file\n");
         return -1;
     }
 
-    fseek(file, 0, SEEK_END);
-    if (ftell(file) == 0) {
-        fprintf(file, "mode,data_type,size_label,k,threads,run_id,io_time,init_time,compute_time,total_time,sse,iterations\n");
+    // Tránh trộn dòng có phương pháp và seed vào CSV định dạng cũ.
+    rewind(file);
+    char existing[256];
+    if (fgets(existing, sizeof(existing), file)) {
+        existing[strcspn(existing, "\r\n")] = '\0';
+        if (strcmp(existing, header) != 0) {
+            fprintf(stderr, "CSV K-means khác định dạng. Hãy dùng đường dẫn đầu ra mới.\n");
+            fclose(file);
+            return -1;
+        }
+        if (fseek(file, 0, SEEK_END) != 0) {
+            fclose(file);
+            return -1;
+        }
+    } else if (ferror(file) || fprintf(file, "%s\n", header) < 0) {
+        fclose(file);
+        return -1;
     }
 
     double total_time = io_time + init_time + compute_time;
 
-    fprintf(file, "%s,%s,%s,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.4f,%d\n",
+    int written = fprintf(file, "%s,%s,%s,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.4f,%d,%s,%u\n",
             algo, data_type, size_label, k, threads, run_id,
-            io_time, init_time, compute_time, total_time, sse, iterations);
+            io_time, init_time, compute_time, total_time, sse, iterations, init_method, seed);
 
-    fclose(file);
-    return 0;
+    int closed = fclose(file);
+    return written < 0 || closed != 0 ? -1 : 0;
 }

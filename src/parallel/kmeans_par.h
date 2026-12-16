@@ -9,6 +9,7 @@ KmeansResult run_kmeans_par(
     int d, 
     int k,
     int max_iter, double tol, 
+    KmeansInitMethod init_method,
     unsigned int seed,
     int num_threads);
 

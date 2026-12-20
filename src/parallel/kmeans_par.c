@@ -14,6 +14,7 @@ KmeansResult run_kmeans_par(
     int d, 
     int k,
     int max_iter, double tol, 
+    KmeansInitMethod init_method,
     unsigned int seed,
     int num_threads
 ){
@@ -29,6 +30,14 @@ KmeansResult run_kmeans_par(
         return result;
     }
 
+    // Tính một lần trong init_time, dự kiến 16 KiB tọa độ cho mỗi khối.
+    size_t raw_chunk = 16384 / ((size_t)d * sizeof(double));
+    const size_t max_chunk = n / (16 * (size_t)omp_get_max_threads());
+    if (max_chunk > 0 && raw_chunk > max_chunk) {
+        raw_chunk = max_chunk;
+    }
+    const size_t chunk_size = raw_chunk < 16 ? 16 : ((raw_chunk + 15) / 16) * 16;
+
     const size_t num_coords = (size_t)k * d;
     result.centroids = malloc(num_coords * sizeof(double));
     result.labels = calloc(n, sizeof(int));
@@ -36,8 +45,8 @@ KmeansResult run_kmeans_par(
     double* new_centroids = malloc(num_coords * sizeof(double));
 
     if (!result.centroids || !result.labels || !counts || !new_centroids ||
-        init_random_centroids(data, result.centroids, n, d, k, seed) != 0) {
-        fprintf(stderr, "Không đủ bộ nhớ để khởi tạo K-means.\n");
+        init_kmeans_centroids(data, result.centroids, n, d, k, seed, init_method) != 0) {
+        fprintf(stderr, "Không thể cấp phát bộ nhớ hoặc chọn tâm ban đầu cho K-means.\n");
         free(counts);
         free(new_centroids);
         free_kmeans_result(&result);
@@ -57,7 +66,7 @@ KmeansResult run_kmeans_par(
         memset(counts, 0, k * sizeof(int));
 
         // 1. Gán điểm vào cụm gần nhất và cộng dồn tâm
-        #pragma omp parallel for schedule(static) \
+        #pragma omp parallel for schedule(dynamic, chunk_size) \
             reduction (+: new_centroids[:num_coords]) \
             reduction (+: counts[:k])
         for (size_t i = 0; i < n; i++){
@@ -110,7 +119,7 @@ KmeansResult run_kmeans_par(
     }
 
     // Tính hàm mục tiêu
-    #pragma omp parallel for schedule(static) \
+    #pragma omp parallel for schedule(dynamic, chunk_size) \
         reduction(+: sse)
     for (size_t i = 0; i < n; i++){
         int c = result.labels[i];

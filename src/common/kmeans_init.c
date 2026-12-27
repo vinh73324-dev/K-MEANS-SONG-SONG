@@ -52,7 +52,7 @@ int parse_kmeans_options(int *argc, char **argv, KmeansInit *method, unsigned in
     *argc = out;
     return 0;
 invalid:
-    fprintf(stderr, "Invalid option. Use --init random|kmeans++ and --seed <unsigned integer>.\n");
+    fprintf(stderr, "Tùy chọn không hợp lệ. Dùng --init random|kmeans++ và --seed <số nguyên không âm>.\n");
     return -1;
 }
 

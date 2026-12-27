@@ -13,13 +13,13 @@ int read_dot_product_data(
 ){
     FILE *file = fopen(filename, "r");
     if (file == NULL){
-        fprintf(stderr, "Loi: Khong mo duoc file %s\n", filename);
+        fprintf(stderr, "Lỗi: Không mở được tệp %s\n", filename);
         return -1;
     }
     
     // Đọc số phần tử n
     if (fscanf(file, "%zu", n) != 1){
-        fprintf(stderr, "Loi: Sai dinh dang header trong %s\n", filename);
+        fprintf(stderr, "Lỗi: Sai định dạng dòng tiêu đề trong %s\n", filename);
         fclose(file);
         return -1;
     }
@@ -29,7 +29,7 @@ int read_dot_product_data(
     *vec_b = malloc(*n * sizeof(double));
 
     if (!(*vec_a) || !(*vec_b)){
-        fprintf(stderr, "Loi: Khong du bo nho cap phat cho %zu phan tu\n", *n);
+        fprintf(stderr, "Lỗi: Không đủ bộ nhớ cấp phát cho %zu phần tử\n", *n);
         free(*vec_a);
         free(*vec_b);
         *vec_a = NULL;
@@ -52,7 +52,7 @@ int read_dot_product_data(
 
     // Nhãn lỗi khi thao tác đọc vector không thành công
 read_error:
-    fprintf(stderr, "Loi: Du lieu doc bi sai\n");
+    fprintf(stderr, "Lỗi: Dữ liệu đọc không hợp lệ\n");
     free(*vec_a);
     free(*vec_b);
     *vec_a = NULL;
@@ -75,7 +75,7 @@ int append_dot_product_benchmark(
 ){
     FILE *file = fopen(filename, "a");
     if (file == NULL){
-        fprintf(stderr, "Loi: Khong the mo file\n");
+        fprintf(stderr, "Lỗi: Không thể mở tệp\n");
         return -1;
     }
 
@@ -102,13 +102,13 @@ double* read_kmeans_data(
 ){
     FILE *file = fopen(filename, "r");
     if (file == NULL){
-        fprintf(stderr, "Loi: Khong mo duoc file %s\n", filename);
+        fprintf(stderr, "Lỗi: Không mở được tệp %s\n", filename);
         return NULL;
     }
 
     // Đọc N, D, K
     if (fscanf(file, "%zu,%d,%d", n, d, k) != 3){
-        fprintf(stderr, "Loi: Sai dinh dang header trong %s\n", filename);
+        fprintf(stderr, "Lỗi: Sai định dạng dòng tiêu đề trong %s\n", filename);
         fclose(file);
         return NULL;
     }
@@ -123,14 +123,14 @@ double* read_kmeans_data(
     double* result = malloc(totals * sizeof(double));
 
     if (!result){
-        fprintf(stderr, "Loi: Khong du bo nho cap phat\n");
+        fprintf(stderr, "Lỗi: Không đủ bộ nhớ cấp phát\n");
         fclose(file);
         return NULL;
     }
 
     for (size_t i = 0; i < totals; i++){
         if (fscanf(file, "%lf,", &result[i]) != 1){
-            fprintf(stderr, "Loi: Du lieu doc bi sai\n");
+            fprintf(stderr, "Lỗi: Dữ liệu đọc không hợp lệ\n");
             free(result);
             fclose(file);
             return NULL;   
@@ -151,7 +151,7 @@ int write_kmeans_clusters(
 ){
     FILE *file = fopen(filename, "w");
     if (file == NULL){
-        fprintf(stderr, "Loi: Khong the mo file\n");
+        fprintf(stderr, "Lỗi: Không thể mở tệp\n");
         return -1;
     }
 
@@ -205,7 +205,7 @@ int append_kmeans_benchmark(
         if (!fgets(existing, sizeof(existing), file)) { fclose(file); return -1; }
         existing[strcspn(existing, "\r\n")] = '\0';
         if (strcmp(existing, header) != 0) {
-            fprintf(stderr, "Incompatible CSV header: %s. Choose a new output file.\n", filename);
+            fprintf(stderr, "Dòng tiêu đề CSV không tương thích: %s. Hãy chọn tệp đầu ra mới.\n", filename);
             fclose(file);
             return -1;
         }

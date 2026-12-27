@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 case "${1:-}" in
     "") [[ $# -eq 0 ]] || exit 2 ;;
     --compare-init) [[ $# -eq 1 ]] || exit 2 ;;
-    *) echo "Usage: bash scripts/run_experiments.sh [--compare-init]" >&2; exit 2 ;;
+    *) echo "Cách dùng: bash scripts/run_experiments.sh [--compare-init]" >&2; exit 2 ;;
 esac
 
 # Có thể đặt PYTHON thành đường dẫn tới Python đã cài NumPy, pandas và Matplotlib.

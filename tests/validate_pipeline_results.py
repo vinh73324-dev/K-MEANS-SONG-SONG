@@ -47,14 +47,14 @@ def validate(root):
         if filename == "kmeans_sweep_results.csv":
             assert {r["init_method"] for r in rows} == {"random"}
             assert {r["seed"] for r in rows} == {"17"}
-        print(f"OK: {filename}, {len(rows)} rows, {len(groups)} configurations")
+        print(f"Đạt: {filename}, {len(rows)} lượt đo, {len(groups)} cấu hình")
     for name in ("kmeans_speedup.png", "kmeans_efficiency.png", "kmeans_time_breakdown.png",
                  "kmeans_ndk.png", "clusters_blobs_d_2.png", "dot_product_speedup_efficiency.png"):
         assert (root / "plots" / name).stat().st_size > 0, name
     for name in ("summary_kmeans_metrics.csv", "summary_dot_metrics.csv",
                  "summary_kmeans_init.csv", "tong_ket.md"):
         assert (root / "results" / name).stat().st_size > 0, name
-    print("OK: all plots and summary files exist")
+    print("Đạt: Đã có đầy đủ biểu đồ và tệp tổng hợp")
 
 
 if __name__ == "__main__":

@@ -28,8 +28,7 @@ KmeansResult run_kmeans_seq(
     int k,
     int max_iter,
     double tol,
-    KmeansInitMethod init_method,
-    unsigned int seed
+    KmeansInit init_method, unsigned int seed
 );
 
 #endif

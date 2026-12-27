@@ -22,8 +22,7 @@ KmeansResult run_kmeans_seq(
     int k,
     int max_iter,
     double tol,
-    KmeansInitMethod init_method,
-    unsigned int seed
+    KmeansInit init_method, unsigned int seed
 ){
     
     // === ĐO INIT_TIME ===
@@ -46,7 +45,7 @@ KmeansResult run_kmeans_seq(
 
     if (!result.centroids || !result.labels || !counts || !new_centroids ||
         init_kmeans_centroids(data, result.centroids, n, d, k, seed, init_method) != 0) {
-        fprintf(stderr, "Không thể cấp phát bộ nhớ hoặc chọn tâm ban đầu cho K-means.\n");
+        fprintf(stderr, "Không đủ bộ nhớ để khởi tạo K-means.\n");
         free(counts);
         free(new_centroids);
         free_kmeans_result(&result);

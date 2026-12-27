@@ -21,7 +21,8 @@ def measure(task, source, threads, output, samples=None, init_method='random', s
     Nếu chương trình C trả mã lỗi, subprocess.run sẽ dừng đợt đo.
     """
     label = source.stem
-    print(f"{task} • {label}", flush=True)
+    task_name = "K-means" if task == "kmeans" else "Tích vô hướng"
+    print(f"{task_name} • Bộ dữ liệu: {label}", flush=True)
     # p = 0 chỉ dùng để chọn bản tuần tự. p = 1 chạy OpenMP một luồng.
     for p in (0, *threads):
         mode = "par" if p else "seq"
@@ -93,7 +94,8 @@ def compare_initializations():
         output = Path(tmp) / "kmeans_init_results.csv"
         for seed in range(17, 27):
             for method in ("random", "kmeans++"):
-                print(f"Khởi tạo {method}, seed {seed}", flush=True)
+                method_name = "ngẫu nhiên" if method == "random" else "K-means++"
+                print(f"Khởi tạo {method_name}, hạt giống {seed}", flush=True)
                 measure("kmeans", source, (16,), output, init_method=method, seed=seed)
         output.replace(RESULTS / output.name)
 

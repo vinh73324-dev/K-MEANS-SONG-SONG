@@ -20,7 +20,7 @@ double compute_dot_product_par(const double* a, const double* b, size_t n, int n
 
 int main(int argc, char* argv[]) {
     if (argc < 4) {
-        fprintf(stderr, "Cach dung: %s <input_csv> <size_label> <run_id> [output_csv] [num_threads]\n", argv[0]);
+        fprintf(stderr, "Cách dùng: %s <input_csv> <size_label> <run_id> [output_csv] [num_threads]\n", argv[0]);
         return 1;
     }
 

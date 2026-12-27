@@ -506,6 +506,16 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 - Kiểm chứng: Biên dịch bốn chương trình với GCC; năm kiểm tra giao diện dòng lệnh và kiểm tra C về khởi tạo đã đạt, gồm tính lặp lại theo seed, chọn chỉ số không trùng, đối chiếu tuần tự–song song và bảo vệ CSV cũ. Chạy các nhóm thực nghiệm từ thư mục trống và kiểm tra đủ 450 lượt đo thuộc 90 cấu hình, sáu biểu đồ cùng các bảng tổng hợp. Bước vẽ được chạy lại sau khi xử lý quyền đọc thư viện trong môi trường kiểm tra tạm; bổ sung kiểm tra nạp thư viện vẽ ở đầu script.
 - Tệp liên quan: Makefile, src/common/kmeans_init.c, src/common/kmeans_init.h, src/common/io.c, src/common/io.h, src/sequential/, src/parallel/, scripts/run_experiments.sh, scripts/benchmark.py, scripts/plot_results.py, tests/, README.md, AI_USAGE.md.
 
+### 39. Việt hóa thông báo và đồng bộ báo cáo
+
+- Thời gian: 27/12/2026.
+- Người sử dụng: Phạm Văn Vinh.
+- Công cụ/mô hình: ChatGPT/Codex.
+- Prompt hoặc tóm tắt prompt: Đổi thông báo của mã nguồn sang tiếng Việt, đưa thay đổi vào nhánh full-experiement và tiếp tục sửa báo cáo.
+- Kết quả: Việt hóa thông báo lỗi, hướng dẫn sử dụng và tiến độ chạy; giữ nguyên tên tùy chọn, cột CSV và dấu phân cách dữ liệu. Cập nhật chương 4 và phụ lục của báo cáo đang mở để mô tả một lệnh chạy đủ các nhóm khảo sát, cùng cách chạy lại riêng nhóm khởi tạo.
+- Kiểm chứng: Biên dịch đủ bốn chương trình; năm kiểm thử giao diện dòng lệnh đạt. Đã gọi công cụ biên dịch báo cáo; bị chặn bởi tệp hình hust.png còn thiếu.
+- Tệp liên quan: src/common/, src/sequential/main.c, src/parallel/main.c, src/common_dot_product/, scripts/benchmark.py, scripts/run_experiments.sh, tests/validate_pipeline_results.py, AI_USAGE.md; báo cáo tại Downloads/report.tex được chỉnh tại chỗ ngoài kho mã nguồn.
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp. AI được sử dụng để hỗ trợ theo các công việc đã kê khai; thành viên có trách nhiệm hiểu, giải thích và bảo vệ phần mã nguồn, phương pháp thực nghiệm và nội dung báo cáo được tiếp nhận. Các nhận xét về kết quả dựa trên dữ liệu chạy chương trình; nhóm không sử dụng AI để tạo số liệu thực nghiệm hoặc trích dẫn giả.

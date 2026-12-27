@@ -12,7 +12,7 @@ int main(int argc, char* argv[]){
     unsigned int seed;
     if (parse_kmeans_options(&argc, argv, &init_method, &seed) != 0) return 1;
     if (argc < 5 || argc > 8){
-        fprintf(stderr, "Chạy theo format sau: %s <input_path> <data_type> <size_label> <run_id> [output_path] [sample_path] [num_threads] [--init random|kmeans++] [--seed N]\n", argv[0]);
+        fprintf(stderr, "Cách dùng: %s <input_path> <data_type> <size_label> <run_id> [output_path] [sample_path] [num_threads] [--init random|kmeans++] [--seed N]\n", argv[0]);
         return 1;
     }
 

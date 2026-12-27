@@ -14,7 +14,7 @@ int main(int argc, char* argv[]){
 
     // Kiểm tra tham số trên console
     if (argc < 5 || argc > 7){
-        fprintf(stderr, "Chạy theo format sau: %s <input_path> <data_type> <size_label> <run_id> [output_path] [sample_path] [--init random|kmeans++] [--seed N]\n", argv[0]);
+        fprintf(stderr, "Cách dùng: %s <input_path> <data_type> <size_label> <run_id> [output_path] [sample_path] [--init random|kmeans++] [--seed N]\n", argv[0]);
         return 1;
     }
 

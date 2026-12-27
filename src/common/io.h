@@ -56,7 +56,9 @@ int append_kmeans_benchmark(
     double init_time,
     double compute_time,
     double sse, 
-    int iterations
+    int iterations,
+    const char* init_method,
+    unsigned int seed
 );
 
 #endif

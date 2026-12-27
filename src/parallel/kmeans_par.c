@@ -14,7 +14,7 @@ KmeansResult run_kmeans_par(
     int d, 
     int k,
     int max_iter, double tol, 
-    unsigned int seed,
+    KmeansInit init_method, unsigned int seed,
     int num_threads
 ){
     // === ĐO INIT TIME ===
@@ -29,6 +29,12 @@ KmeansResult run_kmeans_par(
         return result;
     }
 
+    size_t chunk_size = 16384 / ((size_t)d * sizeof(double));
+    size_t max_chunk = n / (16 * (size_t)omp_get_max_threads());
+    if (max_chunk > 0 && chunk_size > max_chunk) chunk_size = max_chunk;
+    chunk_size = ((chunk_size + 15) / 16) * 16;
+    if (chunk_size < 16) chunk_size = 16;
+
     const size_t num_coords = (size_t)k * d;
     result.centroids = malloc(num_coords * sizeof(double));
     result.labels = calloc(n, sizeof(int));
@@ -36,7 +42,7 @@ KmeansResult run_kmeans_par(
     double* new_centroids = malloc(num_coords * sizeof(double));
 
     if (!result.centroids || !result.labels || !counts || !new_centroids ||
-        init_random_centroids(data, result.centroids, n, d, k, seed) != 0) {
+        init_kmeans_centroids(data, result.centroids, n, d, k, seed, init_method) != 0) {
         fprintf(stderr, "Không đủ bộ nhớ để khởi tạo K-means.\n");
         free(counts);
         free(new_centroids);
@@ -57,7 +63,7 @@ KmeansResult run_kmeans_par(
         memset(counts, 0, k * sizeof(int));
 
         // 1. Gán điểm vào cụm gần nhất và cộng dồn tâm
-        #pragma omp parallel for schedule(static) \
+        #pragma omp parallel for schedule(dynamic, chunk_size) \
             reduction (+: new_centroids[:num_coords]) \
             reduction (+: counts[:k])
         for (size_t i = 0; i < n; i++){
@@ -110,7 +116,7 @@ KmeansResult run_kmeans_par(
     }
 
     // Tính hàm mục tiêu
-    #pragma omp parallel for schedule(static) \
+    #pragma omp parallel for schedule(dynamic, chunk_size) \
         reduction(+: sse)
     for (size_t i = 0; i < n; i++){
         int c = result.labels[i];

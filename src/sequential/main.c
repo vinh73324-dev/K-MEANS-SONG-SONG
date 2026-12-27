@@ -8,10 +8,13 @@
 #include "timer.h"
 
 int main(int argc, char* argv[]){
+    KmeansInit init_method;
+    unsigned int seed;
+    if (parse_kmeans_options(&argc, argv, &init_method, &seed) != 0) return 1;
 
     // Kiểm tra tham số trên console
-    if (argc < 5){
-        fprintf(stderr, "Chạy theo format sau: %s <input_path> <data_type> <size_label> <run_id> [output_path] [sample_path]", argv[0]);
+    if (argc < 5 || argc > 7){
+        fprintf(stderr, "Chạy theo format sau: %s <input_path> <data_type> <size_label> <run_id> [output_path] [sample_path] [--init random|kmeans++] [--seed N]\n", argv[0]);
         return 1;
     }
 
@@ -25,7 +28,6 @@ int main(int argc, char* argv[]){
     // Thiêt lập tham số mặc định
     const double tol = 1e-6;
     const int max_iter = 100;
-    const int seed = 17;
     const int threads = 1;
 
     ExecutionTimer timer = {0.0, 0.0, 0.0, 0.0};
@@ -59,7 +61,7 @@ int main(int argc, char* argv[]){
         k,
         max_iter,
         tol,
-        seed
+        init_method, seed
     );
     if (!result.centroids || !result.labels) {
         free(data);
@@ -75,14 +77,18 @@ int main(int argc, char* argv[]){
         && strcmp(sample_file, "-") != 0)
         {
             // double time_write_start = omp_get_wtime();
-            write_kmeans_clusters(
+            if (write_kmeans_clusters(
                 sample_file,
                 result.centroids,
                 result.labels,
                 n,
                 d,
                 k
-            );
+            ) != 0) {
+                free_kmeans_result(&result);
+                free(data);
+                return 1;
+            }
             // timer.io_time += (omp_get_wtime() - time_write_start);
         }
 
@@ -94,7 +100,7 @@ int main(int argc, char* argv[]){
         if (append_kmeans_benchmark(output_file, "sequential", data_type, size_label,
                                     k, threads, run_id,
                                     timer.io_time, timer.init_time, timer.compute_time,
-                                    result.sse, result.iterations) != 0) {
+                                    result.sse, result.iterations, kmeans_init_name(init_method), seed) != 0) {
             free_kmeans_result(&result);
             free(data);
             return 1;

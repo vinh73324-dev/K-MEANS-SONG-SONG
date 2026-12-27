@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 #include "io.h"
 
 int read_dot_product_data(
@@ -186,25 +187,38 @@ int append_kmeans_benchmark(
     double init_time,
     double compute_time,
     double sse, 
-    int iterations
+    int iterations,
+    const char* init_method,
+    unsigned int seed
 ){
-    FILE *file = fopen(filename, "a");
-    if (file == NULL){
-        fprintf(stderr, "Loi: Khong the mo file\n");
-        return -1;
-    }
-
-    fseek(file, 0, SEEK_END);
-    if (ftell(file) == 0) {
-        fprintf(file, "mode,data_type,size_label,k,threads,run_id,io_time,init_time,compute_time,total_time,sse,iterations\n");
+    const char *header = "mode,data_type,size_label,k,threads,run_id,io_time,init_time,compute_time,total_time,sse,iterations,init_method,seed";
+    FILE *file = fopen(filename, "a+");
+    if (!file) { perror(filename); return -1; }
+    if (fseek(file, 0, SEEK_END) != 0) { fclose(file); return -1; }
+    long length = ftell(file);
+    if (length < 0) { fclose(file); return -1; }
+    if (length == 0) {
+        fprintf(file, "%s\n", header);
+    } else {
+        char existing[512];
+        rewind(file);
+        if (!fgets(existing, sizeof(existing), file)) { fclose(file); return -1; }
+        existing[strcspn(existing, "\r\n")] = '\0';
+        if (strcmp(existing, header) != 0) {
+            fprintf(stderr, "Incompatible CSV header: %s. Choose a new output file.\n", filename);
+            fclose(file);
+            return -1;
+        }
+        if (fseek(file, 0, SEEK_END) != 0) { fclose(file); return -1; }
     }
 
     double total_time = io_time + init_time + compute_time;
 
-    fprintf(file, "%s,%s,%s,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.4f,%d\n",
+    fprintf(file, "%s,%s,%s,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.4f,%d,%s,%u\n",
             algo, data_type, size_label, k, threads, run_id,
-            io_time, init_time, compute_time, total_time, sse, iterations);
+            io_time, init_time, compute_time, total_time, sse, iterations, init_method, seed);
 
-    fclose(file);
-    return 0;
+    int failed = ferror(file);
+    if (fclose(file) != 0) failed = 1;
+    return failed ? -1 : 0;
 }

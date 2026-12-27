@@ -516,6 +516,16 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 - Kiểm chứng: Biên dịch đủ bốn chương trình; năm kiểm thử giao diện dòng lệnh đạt. Đã gọi công cụ biên dịch báo cáo; bị chặn bởi tệp hình hust.png còn thiếu.
 - Tệp liên quan: src/common/, src/sequential/main.c, src/parallel/main.c, src/common_dot_product/, scripts/benchmark.py, scripts/run_experiments.sh, tests/validate_pipeline_results.py, AI_USAGE.md; báo cáo tại Downloads/report.tex được chỉnh tại chỗ ngoài kho mã nguồn.
 
+### 40. Tạo lại nhánh trên main mới nhất
+
+- Thời gian: 27/12/2026.
+- Người sử dụng: Phạm Văn Vinh.
+- Công cụ/mô hình: ChatGPT/Codex.
+- Prompt hoặc tóm tắt prompt: Xóa nhánh cũ, tạo nhánh mới và đưa lại thay đổi vì đang xung đột trên GitHub.
+- Kết quả: Tạo codex/full-experiment-v2 từ origin/main, áp dụng lại hai commit và giải quyết phần chồng lấn về khởi tạo, CSV, Makefile. Kịch bản Bash ở thư mục gốc chuyển tiếp tới scripts/run_experiments.sh để dùng cùng quy trình đầy đủ.
+- Kiểm chứng: Biên dịch bốn chương trình; năm kiểm thử giao diện dòng lệnh đạt. Xác nhận origin/main là tổ tiên của nhánh mới, không còn tệp xung đột.
+- Tệp liên quan: Mã nguồn và tài liệu trong hai commit đã áp dụng lại, run_experiments.sh, AI_USAGE.md.
+
 ## Tuyên bố
 
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp. AI được sử dụng để hỗ trợ theo các công việc đã kê khai; thành viên có trách nhiệm hiểu, giải thích và bảo vệ phần mã nguồn, phương pháp thực nghiệm và nội dung báo cáo được tiếp nhận. Các nhận xét về kết quả dựa trên dữ liệu chạy chương trình; nhóm không sử dụng AI để tạo số liệu thực nghiệm hoặc trích dẫn giả.

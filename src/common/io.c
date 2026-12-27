@@ -191,38 +191,34 @@ int append_kmeans_benchmark(
     const char* init_method,
     unsigned int seed
 ){
-    const char* header = "mode,data_type,size_label,k,threads,run_id,io_time,init_time,compute_time,total_time,sse,iterations,init_method,seed";
+    const char *header = "mode,data_type,size_label,k,threads,run_id,io_time,init_time,compute_time,total_time,sse,iterations,init_method,seed";
     FILE *file = fopen(filename, "a+");
-    if (file == NULL){
-        fprintf(stderr, "Loi: Khong the mo file\n");
-        return -1;
-    }
-
-    // Tránh trộn dòng có phương pháp và seed vào CSV định dạng cũ.
-    rewind(file);
-    char existing[256];
-    if (fgets(existing, sizeof(existing), file)) {
+    if (!file) { perror(filename); return -1; }
+    if (fseek(file, 0, SEEK_END) != 0) { fclose(file); return -1; }
+    long length = ftell(file);
+    if (length < 0) { fclose(file); return -1; }
+    if (length == 0) {
+        fprintf(file, "%s\n", header);
+    } else {
+        char existing[512];
+        rewind(file);
+        if (!fgets(existing, sizeof(existing), file)) { fclose(file); return -1; }
         existing[strcspn(existing, "\r\n")] = '\0';
         if (strcmp(existing, header) != 0) {
-            fprintf(stderr, "CSV K-means khác định dạng. Hãy dùng đường dẫn đầu ra mới.\n");
+            fprintf(stderr, "Incompatible CSV header: %s. Choose a new output file.\n", filename);
             fclose(file);
             return -1;
         }
-        if (fseek(file, 0, SEEK_END) != 0) {
-            fclose(file);
-            return -1;
-        }
-    } else if (ferror(file) || fprintf(file, "%s\n", header) < 0) {
-        fclose(file);
-        return -1;
+        if (fseek(file, 0, SEEK_END) != 0) { fclose(file); return -1; }
     }
 
     double total_time = io_time + init_time + compute_time;
 
-    int written = fprintf(file, "%s,%s,%s,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.4f,%d,%s,%u\n",
+    fprintf(file, "%s,%s,%s,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.4f,%d,%s,%u\n",
             algo, data_type, size_label, k, threads, run_id,
             io_time, init_time, compute_time, total_time, sse, iterations, init_method, seed);
 
-    int closed = fclose(file);
-    return written < 0 || closed != 0 ? -1 : 0;
+    int failed = ferror(file);
+    if (fclose(file) != 0) failed = 1;
+    return failed ? -1 : 0;
 }

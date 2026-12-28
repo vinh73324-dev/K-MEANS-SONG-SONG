@@ -8,10 +8,10 @@ Dự án gồm hai bài toán độc lập: K-means là bài riêng của nhóm;
 
 | Thành viên | Vai trò, công việc chính |
 | --- | --- |
-| Phạm Văn Vinh | Nhóm trưởng; K-means tuần tự và song song; Makefile |
-| Dương Quang Anh | Tích vô hướng; các script; cùng thiết kế PCAM K-means; phân tích kết quả |
+| Phạm Văn Vinh | Nhóm trưởng; K-means tuần tự và song song; Makefile; slide thuyết trình |
+| Dương Quang Anh | Tích vô hướng; các script; cùng thiết kế PCAM K-means; phân tích kết quả; báo cáo |
 
-Chi tiết tại [CONTRIBUTION.md](CONTRIBUTION.md). Việc sử dụng AI được ghi trong [AI_USAGE.md](AI_USAGE.md).
+Chi tiết tại [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Việc sử dụng AI được ghi trong [AI_USAGE.md](AI_USAGE.md).
 
 ## Cấu trúc dự án
 

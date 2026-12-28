@@ -24,7 +24,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 2. Rà soát script sinh dữ liệu ban đầu
 
 - Thời gian: 15/11/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: Gemini.
 - Mục đích: Kiểm tra script sinh ba loại dữ liệu `blobs`, `uniform`, `varied`, mỗi loại có ba kích cỡ `small`, `medium`, `large`, cùng dữ liệu cho tích vô hướng.
 - Prompt hoặc tóm tắt prompt: Kiểm tra script sinh dữ liệu, cách đặt độ lệch chuẩn cho các cụm và định dạng xuất để chương trình C đọc được kích thước bài toán.
@@ -89,7 +89,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 7. Viết script chạy tự động
 
 - Thời gian: 06/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Giảm thao tác chạy lặp bằng tay.
 - Prompt hoặc tóm tắt prompt: Viết script tự động chạy các phiên bản trên dữ liệu thực nghiệm.
@@ -141,7 +141,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 11. Chuyển bộ dữ liệu sang khảo sát N, D và K
 
 - Thời gian: 15/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Thay cách chia ba loại `blobs`, `uniform`, `varied` với ba kích cỡ bằng bộ dữ liệu cho phép khảo sát từng tham số của K-means.
 - Prompt hoặc tóm tắt prompt: Sửa script sinh dữ liệu thành các bộ như cấu hình khảo sát hiện tại; khi thay một tham số thì giữ các tham số còn lại, dùng dữ liệu blobs và giữ định dạng `N,D,K` để chương trình C đọc trực tiếp.
@@ -158,7 +158,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 12. Hỏi về chiến lược lập lịch trên i7-13620H
 
 - Thời gian: 15/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Tìm cách phân phối công việc phù hợp CPU lai.
 - Prompt hoặc tóm tắt prompt: Với chip Intel i7-13620H thì có những chiến lược lập lịch nào để song song hóa ổn định, chia chunk thế nào và tại sao?
@@ -171,7 +171,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 13. Đo so sánh các phương án lập lịch
 
 - Thời gian: 15/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Kiểm chứng lựa chọn lịch bằng thời gian đo.
 - Prompt hoặc tóm tắt prompt: So sánh static mặc định, static có chunk và dynamic có chunk ở 8, 12, 16 luồng.
@@ -197,7 +197,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 15. Cập nhật quy trình chạy benchmark
 
 - Thời gian: 16/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Đo các cấu hình theo cùng quy trình.
 - Prompt hoặc tóm tắt prompt: Thêm -O3, cập nhật script chạy theo bộ dữ liệu mới, chạy warm-up và năm lượt ghi số liệu cho mỗi cấu hình.
@@ -210,7 +210,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 16. Viết script sinh biểu đồ
 
 - Thời gian: 16/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Vẽ kết quả từ CSV thực nghiệm.
 - Prompt hoặc tóm tắt prompt: Viết script biểu đồ cho K-means và tích vô hướng, thể hiện speedup, efficiency, các thành phần thời gian và phân cụm 2D.
@@ -223,7 +223,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 17. Xuất bảng tổng hợp thực nghiệm
 
 - Thời gian: 16/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Trình bày số liệu theo từng khảo sát.
 - Prompt hoặc tóm tắt prompt: Cập nhật hình và tạo bảng Markdown theo từng kịch bản, ghi trung vị, min–max, Speedup và Efficiency theo tổng thời gian.
@@ -236,7 +236,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 18. Chọn cách so sánh phương pháp khởi tạo
 
 - Thời gian: 16/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Xác định tiêu chí so sánh random và K-means++.
 - Prompt hoặc tóm tắt prompt: Với phương pháp khởi tạo mới nên trình bày bảng hay biểu đồ, và hiện đang chạy bao nhiêu seed?
@@ -275,7 +275,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 21. Viết chương 2
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Đọc dự án và viết tiếp chương 2 của report trong docs/report.tex.
@@ -288,7 +288,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 22. Làm rõ đánh giá qua T_compute
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Chỗ nào đánh giá hiệu suất qua T_compute?
@@ -301,7 +301,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 23. Làm rõ đánh giá qua S_compute
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Những chỗ nào cần đánh giá dựa trên S_compute?
@@ -314,7 +314,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 24. Bỏ thảo luận sai số do thứ tự cộng
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Bỏ qua phần sai số do thứ tự cộng trong song song trong báo cáo.
@@ -327,7 +327,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 25. Bổ sung mã giả K-means++
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Bổ sung mã giả khởi tạo tâm K-means++ ngắn gọn, dùng biến trong chương trình và có chú thích.
@@ -340,7 +340,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 26. Đưa K-means++ vào môi trường thuật toán
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Đặt trong môi trường algo; bỏ các dòng dẫn thừa về hàm cài đặt và cách giữ tên biến.
@@ -353,7 +353,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 27. Diễn giải thuật toán dễ hiểu hơn
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Thuật toán hiện khó hiểu với người ngoài; không nhất thiết mọi bước đều là mã giả, có thể diễn giải bằng lời.
@@ -366,7 +366,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 28. Kết hợp công thức với lời giải thích
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Không hoàn toàn bằng lời; phần có công thức mà nói bằng lời thì khó hiểu.
@@ -379,7 +379,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 29. Viết chương 3
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Viết tiếp chương 3.
@@ -392,7 +392,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 30. Giải thích lịch động và lịch tĩnh trong PCAM
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: PCAM cần nói rõ tại sao dùng động hoặc tĩnh, tại sao dùng lịch động khi công việc đều nhau; liên hệ CPU lai của máy chạy và dùng đúng biến chương trình.
@@ -405,7 +405,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 31. Rút gọn các mục ánh xạ
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Bỏ hình 3.1; mục 3.1.4.2 không đặt ý chính thành câu hỏi; gộp 3.1.4.3 và 3.1.4.4 vào hai phần trước.
@@ -418,7 +418,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 32. Viết chương 4
 
 - Thời gian: 22/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Tiếp tục viết chương 4.
@@ -431,7 +431,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 33. Bỏ diễn giải lịch sử mã khỏi báo cáo
 
 - Thời gian: 23/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Không đề cập những gì đã thay đổi so với phiên bản mã cũ, ví dụ đoạn cuối chương 4.
@@ -444,7 +444,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 34. Viết chương 5, nhập hình và bảng
 
 - Thời gian: 23/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Viết tiếp chương 5; sao chép ảnh vào docs/, nhập đầy đủ và xuất bảng tổng hợp có trường phù hợp cho từng khảo sát.
@@ -457,7 +457,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 35. Hoàn thiện hai chương cuối và phần cuối báo cáo
 
 - Thời gian: 23/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện báo cáo theo yêu cầu cụ thể của thành viên.
 - Prompt hoặc tóm tắt prompt: Viết nốt hai chương cuối, tài liệu tham khảo và phụ lục có đường link GitHub dự án.
@@ -470,7 +470,7 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 ### 36. Ghi nhận prompt rà soát logic báo cáo
 
 - Thời gian: 26/12/2026.
-- Người sử dụng: Phạm Văn Vinh.
+- Người sử dụng: Dương Quang Anh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Ghi nhận hoạt động rà soát cuối do thành viên khai báo.
 - Prompt hoặc tóm tắt prompt: Rà soát logic toàn bộ báo cáo: đối chiếu thuật toán với mã, công thức với phạm vi đo, bảng với CSV và kết luận với kết quả; sửa các chỗ mâu thuẫn hoặc suy diễn quá mức.
@@ -486,12 +486,12 @@ Ngày được trình bày theo định dạng `dd/mm/yyyy`, theo giờ Việt N
 - Người sử dụng: Phạm Văn Vinh.
 - Công cụ/mô hình: ChatGPT/Codex.
 - Mục đích: Hoàn thiện tài liệu giới thiệu, hướng dẫn sử dụng và phân công công việc của dự án.
-- Prompt hoặc tóm tắt prompt: Viết README cho dự án và cập nhật lượt hỗ trợ này vào AI_USAGE. Viết CONTRIBUTION.md theo phân công: Phạm Văn Vinh (nhóm trưởng) phụ trách K-means tuần tự, song song và Makefile; Dương Quang Anh phụ trách tích vô hướng, scripts, cùng thiết kế PCAM K-means và phân tích kết quả chạy; điều chỉnh ngôn từ cho phù hợp.
-- Kết quả: Viết README.md với cấu trúc dự án, môi trường, hướng dẫn chạy và đánh giá; tạo CONTRIBUTION.md trình bày trách nhiệm từng thành viên.
-- Phần đã sử dụng: README.md và CONTRIBUTION.md tại thư mục gốc dự án.
+- Prompt hoặc tóm tắt prompt: Viết README cho dự án và cập nhật lượt hỗ trợ này vào AI_USAGE. Viết CONTRIBUTIONS.md theo phân công: Phạm Văn Vinh (nhóm trưởng) phụ trách K-means tuần tự, song song và Makefile; Dương Quang Anh phụ trách tích vô hướng, scripts, cùng thiết kế PCAM K-means và phân tích kết quả chạy; điều chỉnh ngôn từ cho phù hợp.
+- Kết quả: Viết README.md với cấu trúc dự án, môi trường, hướng dẫn chạy và đánh giá; tạo CONTRIBUTIONS.md trình bày trách nhiệm từng thành viên.
+- Phần đã sử dụng: README.md và CONTRIBUTIONS.md tại thư mục gốc dự án.
 - Chỉnh sửa của nhóm: Cung cấp tên, vai trò và phạm vi công việc của từng thành viên làm cơ sở biên soạn.
 - Kiểm chứng: Đọc Makefile, chương trình chính C, script Bash, script sinh dữ liệu và benchmark; ghi rõ sự chưa đồng bộ giữa tùy chọn khởi tạo của script và giao diện C hiện tại. Kiểm tra đường dẫn và liên kết tài liệu; chưa chạy lại toàn bộ thực nghiệm trong lượt viết tài liệu.
-- Tệp liên quan: README.md, CONTRIBUTION.md, AI_USAGE.md.
+- Tệp liên quan: README.md, CONTRIBUTIONS.md, AI_USAGE.md.
 
 ### 38. Đồng bộ quy trình thực nghiệm và chuẩn bị commit
 
